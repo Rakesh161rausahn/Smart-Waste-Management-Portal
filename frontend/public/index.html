@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Waste Management Portal</title>
+    <link rel="stylesheet" href="../src/styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- HTML5 QR Code Scanner -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-recycle"></i>
+                <span>Smart Waste Portal</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#dashboard" class="nav-link" data-section="dashboard" style="display: none;">Dashboard</a>
+                <a href="#leaderboard" class="nav-link" data-section="leaderboard">Leaderboard</a>
+                <a href="#scan" class="nav-link" data-section="scan" style="display: none;">Scan</a>
+                <a href="#admin" class="nav-link" data-section="admin" style="display: none;">Admin</a>
+                <a href="#" class="nav-link" id="auth-link">Login</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Smart Campus Waste Management</h1>
+                        <p class="hero-subtitle">
+                            Join the green revolution! Scan QR codes on dustbins, 
+                            track your recycling impact, and compete with fellow students 
+                            to make our campus more sustainable.
+                        </p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" id="get-started-btn">Get Started</button>
+                            <button class="btn btn-secondary" onclick="showSection('leaderboard')">View Leaderboard</button>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-leaf hero-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="container">
+                    <h2 class="section-title">How It Works</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <h3>Scan QR Codes</h3>
+                            <p>Find dustbins around campus and scan their QR codes to log your waste disposal.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Track Progress</h3>
+                            <p>Monitor your recycling activities and see your positive environmental impact.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h3>Compete & Win</h3>
+                            <p>Climb the leaderboard and earn rewards for your sustainable practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Authentication Section -->
+        <section id="auth" class="section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="register">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="login-form" class="auth-form active">
+                        <h2>Welcome Back</h2>
+                        <form id="login-form-element">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" name="email" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Login Code</button>
+                        </form>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form" class="auth-form">
+                        <h2>Join the Green Movement</h2>
+                        <form id="register-form-element">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-phone">Phone (Optional)</label>
+                                <input type="tel" id="register-phone" name="phone">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                    </div>
+
+                    <!-- OTP Verification Form -->
+                    <div id="otp-form" class="auth-form">
+                        <h2>Verify Your Email</h2>
+                        <p>Enter the 6-digit code sent to your email address.</p>
+                        <form id="otp-form-element">
+                            <div class="form-group">
+                                <label for="otp-code">Verification Code</label>
+                                <input type="text" id="otp-code" name="otp" maxlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Verify</button>
+                            <button type="button" class="btn btn-link" id="resend-otp">Resend Code</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Dashboard</h1>
+                    <div class="user-info" id="user-info">
+                        <!-- User info will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-scans">0</h3>
+                                <p>Total Scans</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-points">0</h3>
+                                <p>Points Earned</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="recent-scans">0</h3>
+                                <p>This Month</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="user-rank">#--</h3>
+                                <p>Leaderboard Rank</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="activity-section">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list" id="recent-activity">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="achievements-section">
+                        <h2>Achievements</h2>
+                        <div class="achievements-grid" id="achievements-grid">
+                            <!-- Achievement badges will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="section">
+            <div class="container">
+                <div class="leaderboard-header">
+                    <h1>Leaderboard</h1>
+                    <div class="leaderboard-filters">
+                        <select id="period-filter">
+                            <option value="month">This Month</option>
+                            <option value="week">This Week</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="leaderboard-stats" id="leaderboard-stats">
+                    <!-- Leaderboard stats will be populated by JavaScript -->
+                </div>
+
+                <div class="leaderboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Scans</th>
+                                <th>Points</th>
+                                <th>Weight (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Leaderboard entries will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scan Section -->
+        <section id="scan" class="section">
+            <div class="container">
+                <div class="scan-container">
+                    <h1>Scan Dustbin</h1>
+                    <p>Scan a QR code on any dustbin to log your waste disposal.</p>
+
+                    <!-- QR Scanner -->
+                    <div class="scanner-container">
+                        <div class="camera-permission" id="camera-permission" style="display: block;">
+                            <div style="padding: 2rem; text-align: center; background: #f8f9fa; border-radius: 8px;">
+                                <i class="fas fa-camera" style="font-size: 3rem; color: #28a745; margin-bottom: 1rem;"></i>
+                                <h3>Camera Access Required</h3>
+                                <p>To scan QR codes, we need permission to access your camera.</p>
+                                <button id="start-camera-btn" class="btn btn-primary" style="margin-top: 1rem;">
+                                    <i class="fas fa-camera"></i> Start Camera
+                                </button>
+                            </div>
+                        </div>
+                        <div id="qr-reader"></div>
+                        <div class="scanner-overlay">
+                            <div class="scanner-border"></div>
+                        </div>
+                    </div>
+
+                    <!-- Manual Entry -->
+                    <div class="manual-entry">
+                        <h3>Or enter dustbin ID manually:</h3>
+                        <form id="manual-scan-form">
+                            <div class="form-group">
+                                <label for="dustbin-id">Dustbin ID</label>
+                                <input type="text" id="dustbin-id" name="dustbin_id" placeholder="Enter dustbin ID" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="waste-type">Waste Type (Optional)</label>
+                                <select id="waste-type" name="waste_type">
+                                    <option value="">Select waste type</option>
+                                    <option value="general">General Waste</option>
+                                    <option value="recyclable">Recyclable</option>
+                                    <option value="organic">Organic</option>
+                                    <option value="plastic">Plastic</option>
+                                    <option value="paper">Paper</option>
+                                    <option value="metal">Metal</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="estimated-weight">Estimated Weight (kg)</label>
+                                <input type="number" id="estimated-weight" name="estimated_weight" step="0.1" min="0" placeholder="0.5">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Log Waste Disposal</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="section">
+            <div class="container">
+                <div class="admin-header">
+                    <h1>Admin Dashboard</h1>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" onclick="showModal('add-dustbin-modal')">Add Dustbin</button>
+                        <button class="btn btn-secondary" onclick="exportData('scans')">Export Scans</button>
+                    </div>
+                </div>
+
+                <!-- Admin Stats -->
+                <div class="admin-stats-grid" id="admin-stats">
+                    <!-- Admin statistics will be populated by JavaScript -->
+                </div>
+
+                <!-- Admin Tables -->
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="dustbins">Dustbins</button>
+                    <button class="admin-tab" data-tab="students">Students</button>
+                    <button class="admin-tab" data-tab="scans">Recent Scans</button>
+                </div>
+
+                <div class="admin-content">
+                    <!-- Dustbins Tab -->
+                    <div id="dustbins-tab" class="admin-tab-content active">
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Location</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Scans</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dustbins-table-body">
+                                    <!-- Dustbins will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Students Tab -->
+                    <div id="students-tab" class="admin-tab-content">
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Scans</th>
+                                        <th>Points</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body">
+                                    <!-- Students will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Scans Tab -->
+                    <div id="scans-tab" class="admin-tab-content">
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Student</th>
+                                        <th>Dustbin</th>
+                                        <th>Waste Type</th>
+                                        <th>Points</th>
+                                        <th>Timestamp</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scans-table-body">
+                                    <!-- Scans will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="add-dustbin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Dustbin</h2>
+                <span class="close" onclick="hideModal('add-dustbin-modal')">&times;</span>
+            </div>
+            <form id="add-dustbin-form">
+                <div class="form-group">
+                    <label for="dustbin-location">Location</label>
+                    <input type="text" id="dustbin-location" name="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="dustbin-description">Description</label>
+                    <textarea id="dustbin-description" name="description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="dustbin-type-select">Type</label>
+                    <select id="dustbin-type-select" name="dustbin_type" required>
+                        <option value="general">General</option>
+                        <option value="recyclable">Recyclable</option>
+                        <option value="organic">Organic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dustbin-capacity">Capacity (Liters)</label>
+                    <input type="number" id="dustbin-capacity" name="capacity" min="1">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('add-dustbin-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Dustbin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="../src/api.js"></script>
+    <script src="../src/auth.js"></script>
+    <script src="../src/dashboard.js"></script>
+    <script src="../src/leaderboard.js"></script>
+    <script src="../src/scanner.js"></script>
+    <script src="../src/admin.js"></script>
+    <script src="../src/app.js"></script>
+</body>
+</html>
